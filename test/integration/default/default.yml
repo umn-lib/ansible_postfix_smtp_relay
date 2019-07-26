@@ -1,0 +1,16 @@
+---
+- hosts: all
+  tasks:
+    # The role will install postfix, but also it's preinstalled on OIT hosts
+    - name: Preinstall postfix so we can set a docker-safe setting
+      package: name=postfix state=present
+
+    - name: Disable ipv6 interface in docker container so postfix can start minimally with local ipv4 on Docker
+      lineinfile:
+        path: /etc/postfix/main.cf
+        regexp: ^inet_interfaces
+        line: inet_interfaces = 127.0.0.1
+
+- hosts: all
+  roles:
+    - postfix_smtp_relay
