@@ -1,0 +1,26 @@
+---
+- name: Install postfix MTA
+  package:
+    name: postfix
+    state: present
+
+- name: Configure postfix main.cf string values
+  lineinfile:
+    path: '{{ postfix_config_file }}'
+    regexp: '^{{ item.key }}\s*='
+    line: '{{ item.key }} = {{ item.value }}'
+  with_dict:
+    relayhost: '[{{ postfix_relayhost }}]:{{ postfix_relay_port }}'
+  notify: restart postfix
+    
+- name: Configure postfix main.cf boolean values
+  lineinfile:
+    path: '{{ postfix_config_file }}'
+    regexp: '^{{ item.key }}\s*='
+    # Postfix likes yes/no boolean values
+    line: '{{ item.key }} = {{ item.value | ternary("yes","no") }}'
+  with_dict:
+    smtp_use_tls: '{{ postfix_smtp_use_tls }}'
+    smtp_sasl_auth_enable: '{{ postfix_sasl_auth_enable }}'
+  notify: restart postfix
+

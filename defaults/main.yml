@@ -1,0 +1,13 @@
+---
+# SMTP relay host (do not include [] square brackets)
+postfix_relayhost: smtp.umn.edu
+
+# SMTP relay port
+postfix_relay_port: 587
+
+#
+postfix_config_file: /etc/postfix/main.cf
+
+postfix_smtp_use_tls: true
+postfix_sasl_auth_enable: false
+

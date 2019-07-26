@@ -1,0 +1,11 @@
+---
+galaxy_info:
+  author: Michael Berkowski
+  description: Configure a simple SMTP relayhost in Postfix
+  company: University of Minnesota
+  min_ansible_version: 2.2
+  platforms:
+  - name: EL
+    versions:
+    - 7
+dependencies: []
