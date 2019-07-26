@@ -12,7 +12,7 @@
   with_dict:
     relayhost: '[{{ postfix_relayhost }}]:{{ postfix_relay_port }}'
   notify: restart postfix
-    
+
 - name: Configure postfix main.cf boolean values
   lineinfile:
     path: '{{ postfix_config_file }}'
