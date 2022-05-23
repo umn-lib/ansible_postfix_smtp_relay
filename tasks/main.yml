@@ -3,6 +3,7 @@
   package:
     name: postfix
     state: present
+  tags: smtprelay
 
 - name: Configure postfix main.cf string values
   lineinfile:
@@ -12,6 +13,7 @@
   with_dict:
     relayhost: '[{{ postfix_relayhost }}]:{{ postfix_relay_port }}'
   notify: restart postfix
+  tags: smtprelay
 
 - name: Configure postfix main.cf boolean values
   lineinfile:
@@ -23,4 +25,4 @@
     smtp_use_tls: '{{ postfix_smtp_use_tls }}'
     smtp_sasl_auth_enable: '{{ postfix_sasl_auth_enable }}'
   notify: restart postfix
-
+  tags: smtprelay
