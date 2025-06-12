@@ -5,6 +5,12 @@
     state: present
   tags: smtprelay
 
+- name: Install s-nail to provide mailx
+  package:
+    name: s-nail
+    state: present
+  tags: smtprelay
+
 - name: Configure postfix main.cf string values
   lineinfile:
     path: '{{ postfix_config_file }}'
