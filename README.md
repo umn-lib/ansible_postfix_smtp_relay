@@ -13,7 +13,7 @@ security scan. This role will not produce a functionally relaying mail host
 unless the host's IP has been allowed for unauthenticated SMTP.
 
 - [OIT info on mail relaying](https://it.umn.edu/setting-mail-relay)
-- [Register a host for relaying](https://myaccount.umn.edu/dirtools/relay)
+- [Register a host for relaying](https://mtools.umn.edu/smtpreg-iid.cgi)
 
 ## Dependencies
 None
